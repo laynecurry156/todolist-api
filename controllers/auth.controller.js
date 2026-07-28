@@ -6,7 +6,7 @@ const registerUser = async (req, res) => {
 
         const {username, email, password } = req.body;
 
-        // basic validation
+        // validation
         const checkUser = await User.findOne({ email: email.toLowerCase() });
         if (checkUser)
             return res.status(400).send({ message: "email already in use" });
@@ -20,7 +20,7 @@ const registerUser = async (req, res) => {
             password // hashes because .create() calls .save(), triggering the pre i attached to it)
         });
 
-        res.redirect('/login'); 
+        res.redirect('/api/auth/login'); 
 
     } catch (err) {
         return res.status(500).send({ message: "internal server error on registerUser:", err: err.message });
@@ -42,7 +42,7 @@ const loginUser = async (req, res) => {
 
         req.session.userId = user._id;
 
-        res.redirect('/'); // make this dashboard or profile page later
+        res.redirect('/api/user/me'); 
 
     } catch (err) {
         return res.status(500).send({ message: "internal server error on loginUser:", err: err.message });

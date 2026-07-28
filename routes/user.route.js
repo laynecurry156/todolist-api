@@ -1,13 +1,13 @@
-import express from "express";
+import { Router } from "express";
 import { showProfile, deleteProfile, updateProfile, listAllProfiles } from "../controllers/user.controller.js";
 import isAuthenticated from "../middleware/requireAuth.js";
 
 const router = Router();
 
 router.route('/me')
-    .get(showProfile)
-    .delete(deleteProfile)
-    .patch(updateProfile);
+    .get(isAuthenticated, showProfile)
+    .delete(isAuthenticated, deleteProfile)
+    .patch(isAuthenticated, updateProfile);
 
 router.route('/')
     .get(listAllProfiles);

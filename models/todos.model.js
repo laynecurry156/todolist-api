@@ -11,6 +11,9 @@ const todoSchema = new Schema(
             type: String,
             required: true
         },
+        completed: {
+            type: Boolean
+        },
         user: {
             type: String,
             required: true
@@ -18,4 +21,4 @@ const todoSchema = new Schema(
     }
 );
 
-export const Todo = mongoose.Schema('Todo', todoSchema);
+export const Todo = mongoose.model('Todo', todoSchema);

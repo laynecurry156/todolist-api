@@ -1,19 +1,26 @@
-import express from "express";
+import { Router } from "express";
 import { registerUser, loginUser, logoutUser} from "../controllers/auth.controller.js";
 import isAuthenticated from "../middleware/requireAuth.js";
 
 const router = Router();
 
 router.route('/register')
-    .get()
+    .get((req, res) => {
+        res.render('./auth/register.view.ejs');
+    })
     .post(registerUser);
 
 router.route('/login')
-    .get()
+    .get((req, res) => {
+        res.render('./auth/login.view.ejs');
+    })
     .post(loginUser);
 
 router.route('/logout')
-    .post(logoutUser);
+    .get((req, res) => {
+        res.redirect('/');
+    })
+    .post(isAuthenticated, logoutUser);
 
 
 export default router;

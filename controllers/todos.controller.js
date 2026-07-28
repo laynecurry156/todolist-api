@@ -8,13 +8,11 @@ const createTodo = async (req, res) => {
         const todo = await Todo.create({
             title,
             description,
+            completed: false,
             user: req.session.userId
         });
 
-        res.status(201).send({ 
-            message: "todo item successfully created!",
-            todo
-        });
+        res.redirect('/api/todo/');
 
     } catch (err) {
         return res.status(500).send({ message: 'internal server error on createTodo:', err: err.message });
@@ -29,7 +27,10 @@ const updateTodo = async (req, res) => {
                 _id: req.params.id,
                 user: req.session.userId
             },
-            req.body,
+            {
+                title,
+                description
+            },
             { new: true }
         );
 
@@ -39,10 +40,7 @@ const updateTodo = async (req, res) => {
             });
         }
 
-        res.status(200).json({ 
-            message: "todo item successfully updated!",
-            todo
-        });
+        res.redirect('/api/todo/');
 
     } catch (err) {
         return res.status(500).send({ message: 'internal server error on updateTodo:', err: err.message });
@@ -63,9 +61,7 @@ const deleteTodo = async (req, res) => {
                 message: "error, cannot delete nonexisting todo item!"
             });
 
-        res.status(204).json({ 
-            message: "todo item successfully deleted!"
-        });
+        res.redirect('/api/todo/');
 
     } catch (err) {
         return res.status(500).send({ message: 'internal server error on deleteTodo:', err: err.message });
@@ -86,8 +82,8 @@ const getTodo = async (req, res) => {
 
         res.status(200).send({ 
             todo
-        });
 
+        });
     } catch (err) {
         return res.status(500).send({ message: 'internal server error on getTodo:', err: err.message });
     }
@@ -100,9 +96,9 @@ const getAllTodos = async (req, res) => {
             user: req.session.userId
         });
 
-        res.status(200).send({
+        res.render('./todos/viewTodos.view.ejs', {
             todos
-        })
+        });
 
     } catch (err) {
         return res.status(500).send({ message: 'internal server error on getAllTodos:', err: err.message });

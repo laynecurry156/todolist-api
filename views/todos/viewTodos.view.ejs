@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+    <body>
+
+        <h1>My Todos:</h1>
+
+        <dl>
+            <% todos.forEach(todo => { %>
+                <dt><%= todo.title %></dt>
+                <dd>-> <%= todo.description %></dd>
+                <button>Mark Finished</button>
+                <form id="delete_todo_item" action="/api/todo/<%= todo._id%>?_method=DELETE" method="POST">
+                    <button type="submit">Delete</button>
+                </form>
+                <br>
+            <%})%>
+        </dl>
+        
+        <button onclick="location.href='/api/user/me'">Return to Profile</button>
+    </body>
+</html>

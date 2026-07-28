@@ -3,7 +3,7 @@ import bcrypt from "bcrypt";
 
 const userSchema = new Schema (
     {
-        name: {
+        username: {
             type: String,
             required: true,
             trim: true
@@ -27,8 +27,8 @@ userSchema.pre("save", async function () {
     this.password = await bcrypt.hash(this.password, 10);
 });
 
-userSchema.methods.comparePasswords() = async function (password) {
+userSchema.methods.comparePasswords = async function (password) {
     return await bcrypt.compare(password, this.password);
 }
 
-export const User = mongoose.Schema('User', userSchema);
+export const User = mongoose.model('User', userSchema);
