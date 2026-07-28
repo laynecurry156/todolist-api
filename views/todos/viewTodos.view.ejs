@@ -8,7 +8,12 @@
             <% todos.forEach(todo => { %>
                 <dt><%= todo.title %></dt>
                 <dd>-> <%= todo.description %></dd>
-                <button>Mark Finished</button>
+                <form id="edit_todo_item" action="/api/todo/<%= todo._id%>/edit" method="GET">
+                    <button type="submit">Edit</button>
+                </form>
+                <form id="finish_todo_item" action="/api/todo/finished/<%= todo._id%>?_method=PATCH" method="POST">
+                    <button type="submit">Mark Finished</button>
+                </form>
                 <form id="delete_todo_item" action="/api/todo/<%= todo._id%>?_method=DELETE" method="POST">
                     <button type="submit">Delete</button>
                 </form>

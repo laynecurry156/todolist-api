@@ -9,6 +9,11 @@ router.route('/me')
     .delete(isAuthenticated, deleteProfile)
     .patch(isAuthenticated, updateProfile);
 
+router.route('/me/settings')
+    .get(isAuthenticated, (req, res) => {
+        res.render('./user/settings.view.ejs');
+    });
+    
 router.route('/')
     .get(listAllProfiles);
 
