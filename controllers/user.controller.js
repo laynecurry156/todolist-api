@@ -7,7 +7,7 @@ const showProfile = async (req, res) => {
 
         const profile = await User.findById(req.session.userId)
         if (!profile)
-            res.status(400).json({ message: "user does not exist" });
+            return res.status(400).json({ message: "user does not exist" });
 
         res.render('./user/profile.view.ejs', {
             profile: {
@@ -26,12 +26,11 @@ const deleteProfile = async (req, res) => {
 
         const profile = await User.findByIdAndDelete(req.session.userId)
         if (!profile)
-            res.status(400).json({ message: "user does not exist" });
+            return res.status(400).json({ message: "user does not exist" });
 
-        // destroy the session too
-        logoutUser();
+        // destroy the session too, figure out later 
 
-        res.status(204).send();
+        res.redirect('/');
 
     } catch (err) {
         return res.status(500).send({ message: 'internal server error on deleteProfile:', err: err.message });
@@ -50,13 +49,10 @@ const updateProfile = async (req, res) => {
             { new: true }
         );
         if (!profile)
-            res.status(400).json({ message: "user does not exist" });
+            return res.status(400).json({ message: "user does not exist" });
 
-        res.status(200).json({ 
-            profile: {
-                username,
-                email
-            }
+        res.render('./user/profile.view.ejs', {
+            profile
         })
 
     } catch (err) {

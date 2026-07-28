@@ -12,8 +12,17 @@ router.route('/me')
 router.route('/me/settings')
     .get(isAuthenticated, (req, res) => {
         res.render('./user/settings.view.ejs');
-    });
+    })
+    .delete(isAuthenticated, deleteProfile);
     
+
+router.route('/me/settings/edit')
+    .post(isAuthenticated, updateProfile)
+    .get(isAuthenticated, (req, res) => {
+        res.render('./user/settings.view.ejs');
+    });
+
+
 router.route('/')
     .get(listAllProfiles);
 

@@ -5,8 +5,12 @@
         <h1>Settings</h1> 
         <p>What would you like to do?</p>
 
-        <button onclick="location.href='/api/user/'">Edit User Information</button>
-        <button onclick="location.href='/api/user/<%= user._id %>?_method=DELETEnotyet'">Delete Account</button>
+        <form id="edit_profile" action="/api/user/me?_method=PATCH" method="POST">
+                    <button type="submit">Edit User Information</button>
+        </form>
+        <form id="delete_profile" action="/api/user/me/settings?_method=DELETE" method="POST">
+                    <button type="submit">Delete Account</button>
+        </form>
 
     </body>
 </html>
